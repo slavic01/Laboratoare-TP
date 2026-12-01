@@ -1,0 +1,9 @@
+{
+  "strat": "hex -> base64 -> url",
+  "straturi": [
+    "hex",
+    "base64",
+    "url"
+  ],
+  "rezultat": "FLAG{trei straturi desfacute}"
+}

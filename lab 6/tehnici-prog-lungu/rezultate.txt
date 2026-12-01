@@ -1,0 +1,95 @@
+##### A1-A4  desfacere straturi (hex/base64/url)
+$ python arsenal/forensics/decode.py probe/mesaj.txt --fisier
+straturi: hex -> base64 -> url
+rezultat: FLAG{trei straturi desfacute}
+fisa salvata in arsenal/forensics/fisa.json
+
+##### A5     XOR cu cheie de un octet
+$ python arsenal/forensics/decode.py probe/xor.bin --fisier --xor
+15 chei dau text imprimabil; cea mai probabila:
+cheie: 90 (0x5a)  scor 0.94  ->  FLAG{xor_cu_un_octet} - mesaj secret de laborator
+cheie: 76 (0x4c)  scor 0.91  ->  PZWQmnydIucIcxIyubsbk6;6{sew|6esudsb6rs6zwtydwbyd
+cheie: 77 (0x4d)  scor 0.90  ->  Q[VPloxeHtbHbyHxtcrcj7:7zrdv}7drterc7sr7{vuxevcxe
+fisa salvata in arsenal/forensics/fisa.json
+
+##### A6     hash-uri sparte prin dictionar
+$ python arsenal/forensics/decode.py probe/hashuri.txt --fisier --hash
+8621ffdbc5698829397d97767ac13db3  [md5]  ->  dragon
+ee8d8728f435fd550f83852aabab5234ce1da528  [sha1]  ->  iloveyou
+a3a2754f94b4f8c1ca8d29290bc37ba90cedf0e13a9e702a829740835e5ed564  [sha256]  ->  parola123
+fisa salvata in arsenal/forensics/fisa.json
+
+##### A7     fisa finala (mesajul cu straturi)
+$ python arsenal/forensics/decode.py probe/mesaj.txt --fisier
+straturi: hex -> base64 -> url
+rezultat: FLAG{trei straturi desfacute}
+fisa salvata in arsenal/forensics/fisa.json
+
+##### B1-B4  forensics pe fisiere
+$ python arsenal/forensics/forensics.py
+== B1: magic bytes ==
+foto.jpg        -> jpeg
+ascuns.png      -> png
+mesaj.txt       -> 3532366237383432
+xor.bin         -> 1c161b1d21223528
+challenge.bin   -> 6358743263457855
+
+== B2: strings din ascuns.png (indicii) ==
+  >tEXtComment
+  nu tot ce e in poza se vede - cauta dupa sfarsitul PNG
+  secret.txtFLAG{fisier_lipit_la_coada_png}
+  secret.txtPK
+
+== B3: EXIF si GPS din foto.jpg ==
+  Make = LabCam
+  Model = ForensicsPhone 1
+  Software = pregateste.py
+  DateTime = 2026:11:20 10:15:00
+  Artist = student-lab
+  GPS GPSLatitudeRef = N
+  GPS GPSLatitude = (47.0, 3.0, 41.0)
+  GPS GPSLongitudeRef = E
+  GPS GPSLongitude = (28.0, 51.0, 49.0)
+  coordonate zecimale: 47.061389, 28.863611
+  harta: https://www.openstreetmap.org/?mlat=47.061389&mlon=28.863611
+
+== B4: file carving din ascuns.png ==
+arhiva extrasa de la octetul 10205
+ fisier in arhiva: secret.txt
+ continut: FLAG{fisier_lipit_la_coada_png}
+
+##### B5-B6  steganografie LSB
+$ python arsenal/forensics/stego.py
+mesaj ascuns: FLAG{ascuns_in_pixeli} (184 biti scrisi)
+diferenta maxima fata de original pe un canal: 1
+mesaj dezvaluit: FLAG{ascuns_in_pixeli}
+
+##### Optional  challenge.bin
+$ python arsenal/forensics/challenge.py
+cheie XOR: 55 (0x37)
+text: FLAG{challenge_rezolvat_xor_si_base64}
+hash SHA-256 verificat: DA
+
+##### Teste
+$ python -m pytest -v
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /usr/bin/python3
+cachedir: .pytest_cache
+rootdir: /home/claude/tehnici-prog-lungu
+plugins: platformdirs-4.13.0
+collecting ... collected 12 items
+
+teste/test_decode.py::test_base64 PASSED                                 [  8%]
+teste/test_decode.py::test_ghici_strat PASSED                            [ 16%]
+teste/test_decode.py::test_hex_si_url PASSED                             [ 25%]
+teste/test_decode.py::test_straturi_multiple PASSED                      [ 33%]
+teste/test_decode.py::test_xor_brut_gaseste_cheia PASSED                 [ 41%]
+teste/test_decode.py::test_hash PASSED                                   [ 50%]
+teste/test_decode.py::test_citibil PASSED                                [ 58%]
+teste/test_forensics.py::test_tip_real PASSED                            [ 66%]
+teste/test_forensics.py::test_strings_gaseste_indiciu PASSED             [ 75%]
+teste/test_forensics.py::test_exif_gps PASSED                            [ 83%]
+teste/test_forensics.py::test_carving PASSED                             [ 91%]
+teste/test_forensics.py::test_lsb_dus_intors PASSED                      [100%]
+
+============================== 12 passed in 0.13s ==============================
