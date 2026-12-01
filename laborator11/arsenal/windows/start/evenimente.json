@@ -1,0 +1,10 @@
+[
+  {"id": 4624, "nivel": "information", "sursa": "Microsoft-Windows-Security-Auditing", "cont": "ana",           "mesaj": "An account was successfully logged on"},
+  {"id": 4625, "nivel": "warning",     "sursa": "Microsoft-Windows-Security-Auditing", "cont": "administrator", "mesaj": "An account failed to log on"},
+  {"id": 4625, "nivel": "warning",     "sursa": "Microsoft-Windows-Security-Auditing", "cont": "administrator", "mesaj": "An account failed to log on"},
+  {"id": 4625, "nivel": "warning",     "sursa": "Microsoft-Windows-Security-Auditing", "cont": "administrator", "mesaj": "An account failed to log on"},
+  {"id": 4672, "nivel": "information", "sursa": "Microsoft-Windows-Security-Auditing", "cont": "SYSTEM",        "mesaj": "Special privileges assigned to new logon"},
+  {"id": 7045, "nivel": "information", "sursa": "Service Control Manager",             "cont": "SYSTEM",        "mesaj": "A service was installed in the system"},
+  {"id": 4688, "nivel": "information", "sursa": "Microsoft-Windows-Security-Auditing", "cont": "ana",           "mesaj": "A new process has been created"},
+  {"id": 1102, "nivel": "critical",    "sursa": "Microsoft-Windows-Eventlog",          "cont": "administrator", "mesaj": "The audit log was cleared"}
+]
